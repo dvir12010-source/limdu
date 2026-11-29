@@ -109,8 +109,12 @@ const dm=s=>{const p=P(s);return p.d+' ב'+HM[p.m]+(p.y===Y0?'':' '+p.y)},day=s=
 const near=d=>d===TODAY?'<span class="soon">היום</span>':d===TOM?'<span class="soon">מחר</span>':'';
 const sq=x=>`<b class="d" style="background:${col(x.c)}">${P(x.d).d}<small>${HM[P(x.d).m]}</small></b>`;
 const row=x=>`<button class="row" data-e="${x.id}">${sq(x)}<span class="p"><b>${esc(x.t)}</b>${esc(x.c)}${x.h?', '+x.h:''}</span>${x.done?'':near(x.d)}</button>`;
-const KEY='limdu1';try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.X)&&o.C){X=o.X;C=o.C;uid=o.uid||0}}catch(_){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({X,C,uid}))}catch(_){}};
+// several copies may be open (the installed app and a browser tab). A copy writes only what it changed itself,
+// and picks up what another copy saved before the student can act on it
+const KEY='limdu1',body=()=>JSON.stringify({X,C});let raw='',was='';
+function load(){try{const r=localStorage.getItem(KEY);if(!r||r===raw)return false;const o=JSON.parse(r);if(!o||!Array.isArray(o.X)||!o.C)return false;X=o.X;C=o.C;uid=Math.max(o.uid||0,...D.map(x=>x.id),...X.map(x=>x.id));raw=r;order(X);was=body();return true}catch(_){return false}}
+function sync(){if(!load())return;if(cur&&cur.id&&!cur.draft)cur=X.find(x=>x.id===cur.id)||{d:cur.d};$('#toast').classList.remove('on');snap=null;render();if(D.length)review(1)}
+const keep=()=>{const b=body();if(b===was)return;try{const r=JSON.stringify({X,C,uid});localStorage.setItem(KEY,r);raw=r;was=b}catch(_){}};load();
 let sel='',pop=[],M={y:P(TODAY).y,m:P(TODAY).m};$('#now').textContent=day(TODAY);
 function order(a){a.sort((x,y)=>(x.d||'9')<(y.d||'9')?-1:(x.d||'9')>(y.d||'9')?1:(x.h||'99')<(y.h||'99')?-1:(x.h||'99')>(y.h||'99')?1:x.id-y.id)}
 function render(){order(X);keep();
@@ -179,7 +183,7 @@ $('#f').onsubmit=e=>{e.preventDefault();const c=$('#fc').value.trim(),t=$('#ft')
 let snap,tm;const shot=()=>({X:X.map(x=>({...x})),C:{...C}});
 function say(m,u){$('#tmsg').textContent=m;$('#undo').hidden=!u;snap=u;$('#toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#toast').classList.remove('on'),4500)}
 $('#del').onclick=()=>{const s=shot();X=X.filter(x=>x!==cur);app.classList.remove('go');off('#sheet');render();say('המטלה נמחקה',s)};
-$('#undo').onclick=()=>{X=snap.X;C=snap.C;$('#toast').classList.remove('on');render()};
+$('#undo').onclick=()=>{if(!snap)return;X=snap.X;C=snap.C;$('#toast').classList.remove('on');render()};
 $('#sx').onclick=()=>off('#sheet');$('#tx').onclick=()=>off('#tsheet');
 addEventListener('keydown',e=>{if(e.key==='Escape'){const s=['#sheet','#vsheet','#rsheet','#tsheet'].find(i=>$(i).classList.contains('on'));if(s==='#sheet'||s==='#tsheet')off(s);menu(0)}});
 $('.views').onclick=e=>{const b=e.target.closest('[data-e],#addday');if(!b)return;b.id==='addday'?open(null,sel):open(X.find(x=>x.id===+b.dataset.e))};
@@ -222,7 +226,7 @@ $('#rbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=
  else if(q.r==='again')scan(...last);else if(q.r==='close')closeR()};
 function closeR(){D=[];DC={};off('#rsheet')}
 $('#rx').onclick=closeR;
-$('#radd').onclick=()=>{const s=shot(),a=D.filter(x=>x.on);a.forEach(x=>{if(!(x.c in C))C[x.c]=DC[x.c];X.push({id:x.id,d:x.d,t:x.t,c:x.c,h:x.h,done:false})});
+$('#radd').onclick=()=>{const s=shot(),a=D.filter(x=>x.on);a.forEach(x=>{if(!(x.c in C))C[x.c]=DC[x.c];X.push({id:X.some(y=>y.id===x.id)?++uid:x.id,d:x.d,t:x.t,c:x.c,h:x.h,done:false})});
  const ds=[...new Set(a.map(x=>x.d).filter(Boolean))].sort(),w=a.filter(x=>!x.d).length;D=[];DC={};$('#ta').value='';$('#ta').oninput();
  if(ds[0]){const p=P(ds[0]);M={y:p.y,m:p.m};sel='';if(app.dataset.v!=='cal')go('cal');app.classList.remove('go')}else if(app.dataset.v!=='home')go('home');pop=ds;render();off('#tsheet');off('#rsheet');
  say(w?(ds.length?`${a.length-w} נכנסו ללוח, ${w} בלי תאריך`:'נכנס למחכה לתאריך'):a.length===1?'נכנס ללוח':`${a.length} נכנסו ללוח`,s)};
@@ -234,6 +238,7 @@ render();
  try{const c=await caches.open('limdu-inbox'),fs=[];let t='';
   for(const r of await c.keys()){const x=await c.match(r);if(r.url.endsWith('/inbox-text'))t=await x.text();else{const b=await x.blob();fs.push(new File([b],'shared',{type:b.type}))}await c.delete(r)}
   if(fs.length)img(fs);else if(t.trim())scan(t.trim(),null);else say('השיתוף הגיע ריק')}catch(_){say('השיתוף לא עבר. נסה שוב')}})();
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ST){stopCam();off('#vsheet')}if(!document.hidden&&plus(0)!==TODAY&&!document.querySelector('.sheet.on'))location.reload()});
+addEventListener('storage',e=>{if(e.key===KEY)sync()});addEventListener('focus',sync);addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();if(document.hidden&&ST){stopCam();off('#vsheet')}if(!document.hidden&&plus(0)!==TODAY&&!document.querySelector('.sheet.on'))location.reload()});
 </script>
 </body></html>
