@@ -21,3 +21,22 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(V).then(c=>c.put(e.request.mode==='navigate'?home(''):e.request,k))}return r})
     .catch(()=>caches.match(e.request.mode==='navigate'?home(''):e.request).then(r=>r||Response.error())));
 });
+// a push carries nothing: the notification is built here, from what the app saved on this phone
+const data=async k=>{const r=await(await caches.open('limdu-data')).match(home(k));return r?r.json():null};
+const keepData=async(k,v)=>(await caches.open('limdu-data')).put(home(k),new Response(JSON.stringify(v)));
+const days=d=>{const[y,m,n]=d.split('-').map(Number),t=new Date();return Math.round((new Date(y,m-1,n)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
+const when=d=>{const n=days(d);return n===0?'היום':n===1?'מחר':n===2?'מחרתיים':n===7?'בעוד שבוע':`בעוד ${n} ימים`};
+async function remind(){
+  const now=Date.now(),R=await data('plan')||[],S=await data('shown')||[];
+  const due=R.filter(r=>r.at<=now+6e4&&r.at>now-2592e5&&!S.includes(r.k)&&days(r.d)>=0),one=due.filter((r,i)=>due.findIndex(q=>q.id===r.id)===i);
+  const base={icon:'icon-192.png',dir:'rtl',lang:'he'},show=(t,b,tag)=>self.registration.showNotification(t,{...base,body:b,tag,renotify:true});
+  if(one.length){
+    await keepData('shown',[...S,...due.map(r=>r.k)].slice(-300));
+    if(one.length===1){const r=one[0],[,m,n]=r.d.split('-').map(Number);return show(`${when(r.d)}: ${r.t}`,`${r.c}, ${n}/${m}${r.h?' בשעה '+r.h:''}`,'limdu-'+r.k)}
+    return show(`${one.length} מועדים מתקרבים`,one.sort((a,b)=>a.d<b.d?-1:1).map(r=>`${when(r.d)}: ${r.t}, ${r.c}`).join('\n'),'limdu-many-'+now);
+  }
+  if(await data('hello')){await keepData('hello',false);return show('התזכורות פועלות','כאן תופיע תזכורת לפני כל מועד','limdu-hello')}
+  return show('LIMDU','כדאי להציץ במועדים הקרובים','limdu-look');
+}
+self.addEventListener('push',e=>e.waitUntil(remind()));
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(c=>c.url.startsWith(home('')));return c?c.focus():clients.openWindow(home(''))}))});
