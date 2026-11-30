@@ -117,8 +117,11 @@ const sq=x=>`<b class="d" style="background:${col(x.c)}">${P(x.d).d}<small>${HM[
 const row=x=>`<button class="row" data-e="${x.id}">${sq(x)}<span class="p"><b>${esc(x.t)}</b>${esc(x.c)}${x.h?', '+x.h:''}</span>${x.done?'':near(x.d)}</button>`;
 // several copies may be open (the installed app and a browser tab). A copy writes only what it changed itself,
 // and picks up what another copy saved before the student can act on it
+// the first versions opened with sample dates. whoever still has them loses exactly those, and the sample courses left empty
+const OLD='1תרגיל 5,מבוא לכלכלה|2סיכום פסק דין,דיני חוזים|3תרגיל 4,סטטיסטיקה|4דוח קריאה,פסיכולוגיה חברתית|5תרגיל 6,מבוא לכלכלה|6הצעת מחקר,שיטות מחקר|7עבודה,דיני חוזים|8בוחן,פסיכולוגיה חברתית|9תרגיל 5,סטטיסטיקה|10סקירת ספרות,שיטות מחקר|11תרגיל 7,מבוא לכלכלה|12מבחן בית,דיני חוזים|13מצגת,שיטות מחקר'.split('|');
+function strip(o){const X=o.X.filter(x=>!OLD.includes(x.id+x.t+','+x.c));if(X.length===o.X.length)return o;const C={...o.C};for(const c of new Set(OLD.map(s=>s.slice(s.indexOf(',')+1))))if(!X.some(x=>x.c===c))delete C[c];return{...o,X,C}}
 const KEY='limdu1',body=()=>JSON.stringify({X,C});let raw='',was='';
-function load(){try{const r=localStorage.getItem(KEY);if(!r||r===raw)return false;const o=JSON.parse(r);if(!o||!Array.isArray(o.X)||!o.C)return false;X=o.X;C=o.C;uid=Math.max(o.uid||0,...D.map(x=>x.id),...X.map(x=>x.id));raw=r;order(X);was=body();return true}catch(_){return false}}
+function load(){try{const r=localStorage.getItem(KEY);if(!r||r===raw)return false;let o=JSON.parse(r);if(!o||!Array.isArray(o.X)||!o.C)return false;const had=JSON.stringify({X:o.X,C:o.C});o=strip(o);X=o.X;C=o.C;uid=Math.max(o.uid||0,...D.map(x=>x.id),...X.map(x=>x.id));raw=r;order(X);was=body();if(X.length!==JSON.parse(had).X.length)was=had;return true}catch(_){return false}}
 function sync(){if(!load())return;if(cur&&cur.id&&!cur.draft)cur=X.find(x=>x.id===cur.id)||{d:cur.d};$('#toast').classList.remove('on');snap=null;render();if(D.length)review(1)}
 const keep=()=>{const b=body();if(b===was)return;try{const r=JSON.stringify({X,C,uid});localStorage.setItem(KEY,r);raw=r;was=b;if(typeof N!=='undefined')nsync()}catch(_){}};load();if(!was)was=body();
 let sel='',pop=[],M={y:P(TODAY).y,m:P(TODAY).m};$('#now').textContent=day(TODAY);
