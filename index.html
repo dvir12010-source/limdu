@@ -79,16 +79,41 @@ textarea.in{height:200px;padding:14px 16px;resize:none;line-height:1.5}
 .del{display:block;margin:14px auto 0;padding:0 20px;height:44px;color:var(--muted);font-size:16px}
 .conf{position:absolute;inset:0;z-index:4;background:rgba(247,251,242,.88);display:flex;align-items:flex-end;padding:16px;transition:opacity .2s,visibility .2s}.conf>div{width:100%;background:var(--surface);border-radius:26px;box-shadow:0 0 0 1px var(--line);padding:24px 20px 14px;text-align:center;transition:transform .3s cubic-bezier(.2,.9,.3,1.15)}.conf b{font-size:22px}.conf p{margin:6px 0 18px;color:var(--muted);font-size:16px}.conf .save{background:var(--text);color:#fff;margin:0;width:100%}.conf .del{margin-top:6px}.conf.on{transition:opacity .2s}.conf:not(.on){opacity:0;visibility:hidden}.conf:not(.on)>div{transform:translateY(40px)}
 .toast{position:absolute;z-index:4;bottom:98px;inset-inline:16px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1.5px var(--text);border-radius:16px;min-height:52px;padding:6px 18px;display:flex;align-items:center;justify-content:space-between;font-size:16px;transition:opacity .2s,visibility .2s}.toast:not(.on){opacity:0;visibility:hidden}.toast button{font-weight:700;color:var(--onbrand);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;height:40px;padding:0 16px;margin-inline-end:-10px}
+.qr{width:min(250px,68vw);margin:6px auto 22px;background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line);padding:22px;min-height:120px;display:grid;place-items:center;text-align:center;font-size:16px}.qr svg{display:block;width:100%;height:auto}.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:8px}.steps li{counter-increment:s;display:flex;align-items:center;gap:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line);border-radius:18px;padding:9px 16px;min-height:56px;font-size:17px;font-weight:500;line-height:1.3}.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-weight:700}
+.gok{background:var(--surface);box-shadow:0 0 0 1px var(--line);border-radius:26px;padding:28px 22px;text-align:center}.gok i{width:64px;height:64px;border-radius:22px;background:var(--leaf);display:grid;place-items:center;margin:0 auto 14px}.gok b{font-size:22px}.gok p{font-size:17px;line-height:1.45;margin-top:8px}.gh{margin-top:18px!important;text-align:center}#gsheet .save+.save{margin-top:10px}#goff{margin-top:2px}@media (min-width:1040px){#gsheet{height:auto;max-height:88dvh}}
+/* computer: home and calendar side by side, every date written inside its day */
+#dhint,.day em,.plus span{display:none}
+@media (min-width:1040px){html{overflow:clip}
+.app{overflow:visible;max-width:1240px;--hw:380px;--g:36px}
+.app .ttl{opacity:1!important;visibility:visible!important}.t-home{inset-inline:var(--g) auto!important;width:var(--hw)}.t-cal{inset-inline:calc(var(--hw) + var(--g)*2) var(--g)!important}
+header{background:none;border:0;height:84px}html{background:var(--bg)}
+.app .view{transform:none!important;visibility:visible!important;padding:6px 4px 20px}
+#v-home{inset-inline:calc(var(--g) - 4px) auto;width:calc(var(--hw) + 8px);padding-top:16px;bottom:146px}.view,.sheet form,.pad{scrollbar-width:thin;scrollbar-color:var(--line) transparent}#v-cal{inset-inline:calc(var(--hw) + var(--g)*2 - 4px) calc(var(--g) - 4px)}
+nav{position:absolute;bottom:28px;inset-inline-start:var(--g);width:var(--hw);height:64px;background:none;border:0;padding:0}.tab{display:none}
+.plus{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:700}.plus span{display:inline}.plus:hover{filter:brightness(.97)}.app.m .plus{transform:none}
+#dhint{display:block;position:absolute;bottom:104px;inset-inline-start:var(--g);width:var(--hw);text-align:center;font-size:15px;color:var(--muted);z-index:1}
+.menu{inset:0 -50vw;padding:0}.menu>div{margin-inline-start:50vw}.menu>div{position:absolute;bottom:106px;inset-inline-start:var(--g);width:var(--hw)}
+#empty{padding-bottom:10px}
+.month{padding:18px}.grid,.wk{gap:8px}.wk span{font-size:15px}
+.day{aspect-ratio:auto;height:clamp(58px,calc((100dvh - 336px)/var(--rw,5)),118px);border-radius:14px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:5px 6px;font-size:15px!important;background:none!important;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;text-align:start!important;line-height:1.2}button.day:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.day.today,button.day.today:hover{box-shadow:inset 0 0 0 2.5px var(--text)}
+.day em{display:block;flex:none;font-style:normal;font-weight:500;font-size:13px;line-height:1.15;padding:2px 7px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day em.k{opacity:.5;text-decoration:line-through}.day em.more{padding:1px 7px;color:var(--muted)}.day s{display:none}
+#list{grid-template-columns:1fr 1fr}#glink,#nset,#clear{display:inline-block;margin-top:10px}#glink[hidden],#nset[hidden],#clear[hidden]{display:none!important}
+.sheet{inset:50% auto auto 50%;width:500px;height:min(88dvh,720px);margin:0;border-radius:28px;overflow:hidden;box-shadow:0 0 0 200vmax rgba(47,74,58,.22);transform:translate(-50%,-50%);opacity:1;transition:opacity .2s,transform .25s cubic-bezier(.22,.8,.3,1),visibility .2s}.sheet:not(.on){transform:translate(-50%,-46%);opacity:0}
+.conf{inset:0 -50vw;align-items:center;justify-content:center}.conf>div{width:400px}
+.toast{inset-inline:var(--g) auto;width:var(--hw);bottom:108px;z-index:5}
+.app.drag::after{content:"לשחרר כאן";position:absolute;inset:16px;z-index:6;border-radius:30px;background:rgba(208,243,114,.92);color:var(--onbrand);display:grid;place-items:center;font-size:34px;font-weight:700}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="app" data-v="home">
 <header><div class="ttl t-home"><b><bdi lang="en">LIMDU</bdi><i></i></b><span id="now"></span></div><div class="ttl t-cal"><b><u id="mon"></u> <u id="yr"></u></b><div class="mv"><button id="mp" aria-label="החודש הקודם"><svg viewBox="0 0 24 24" width="24" height="24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="mn" aria-label="החודש הבא"><svg viewBox="0 0 24 24" width="24" height="24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></header>
 <div class="views">
-<section class="view" id="v-home" aria-label="בית"><div id="big"></div><div class="rows" id="next"></div><div id="waiting"></div><div class="bell" id="bell" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>תזכורת שבוע לפני כל מועד?</span><button class="by" id="nyes" aria-label="אפשר התראות">אפשר</button><button class="bn" id="nno" aria-label="לא עכשיו"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div id="empty" hidden></div></section>
-<section class="view" id="v-cal" aria-label="לוח"><div class="month"><div class="wk"><span>א</span><span>ב</span><span>ג</span><span>ד</span><span>ה</span><span>ו</span><span>ש</span></div><div class="grid" id="grid"></div></div><div class="rows" id="list" aria-live="polite"></div><button class="del" id="nset">תזכורות</button><button class="del" id="clear">ניקוי כל המועדים</button></section>
+<section class="view" id="v-home" aria-label="בית"><div id="big"></div><div class="rows" id="next"></div><div id="waiting"></div><div class="bell" id="bell" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span id="btx"></span><button class="by" id="nyes" aria-label="אפשר התראות">אפשר</button><button class="bn" id="nno" aria-label="לא עכשיו"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div id="empty" hidden></div></section>
+<section class="view" id="v-cal" aria-label="לוח"><div class="month"><div class="wk"><span>א</span><span>ב</span><span>ג</span><span>ד</span><span>ה</span><span>ו</span><span>ש</span></div><div class="grid" id="grid"></div></div><div class="rows" id="list" aria-live="polite"></div><button class="del" id="glink"></button><button class="del" id="nset">תזכורות</button><button class="del" id="clear">ניקוי כל המועדים</button></section>
 </div>
-<nav role="tablist"><button class="tab" id="tab-home" role="tab" aria-selected="true" data-go="home"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path class="f" fill="currentColor" d="M4 11 12 4l8 7v9h-5v-5H9v5H4z"/></svg>בית</button><button class="plus" id="plus" aria-label="הוספה"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button><button class="tab" id="tab-cal" role="tab" aria-selected="false" data-go="cal"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path class="f" fill="currentColor" d="M3.5 10h17v7.5a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3z"/><path d="M8 2.8V7M16 2.8V7"/></svg>לוח</button></nav>
-<div class="menu" id="menu"><div><button data-m="cam"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3.5L9.5 5h5l2 3H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></i>מצלמה</button><button data-m="file"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.2" r="1.6"/><path d="m4.5 18 5.2-5 3.3 3 3-2.6 4 3.6"/></svg></i>קובץ או צילום מסך</button><button data-m="text"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M11 17h8"/></svg></i>הדבק או הקלד</button></div></div>
+<nav role="tablist"><button class="tab" id="tab-home" role="tab" aria-selected="true" data-go="home"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path class="f" fill="currentColor" d="M4 11 12 4l8 7v9h-5v-5H9v5H4z"/></svg>בית</button><button class="plus" id="plus" aria-label="הוספה"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><span>הוספת מועדים</span></button><button class="tab" id="tab-cal" role="tab" aria-selected="false" data-go="cal"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path class="f" fill="currentColor" d="M3.5 10h17v7.5a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3z"/><path d="M8 2.8V7M16 2.8V7"/></svg>לוח</button></nav>
+<p id="dhint">אפשר גם לגרור לכאן תמונה, או להדביק ב-Ctrl+V</p><div class="menu" id="menu"><div><button data-m="cam"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3.5L9.5 5h5l2 3H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></i>מצלמה</button><button data-m="file"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.2" r="1.6"/><path d="m4.5 18 5.2-5 3.3 3 3-2.6 4 3.6"/></svg></i>קובץ או צילום מסך</button><button data-m="text"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M11 17h8"/></svg></i>הדבק או הקלד</button></div></div>
 <div class="sheet" id="tsheet" role="dialog" aria-modal="true" aria-labelledby="tt"><div class="top"><span id="tt">הדבק או הקלד</span><button class="x" id="tx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><form id="tf"><textarea class="in" id="ta" aria-label="הטקסט" placeholder="למשל הודעה מקבוצת הוואטסאפ"></textarea><button class="save" id="tsave" disabled>המשך</button></form></div>
 <div class="sheet" id="ssheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="top"><span id="stitle"></span><button class="x" id="ssx" aria-label="עצירה"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="pad"><div class="sbox"><img id="simg" alt="" hidden><div id="stxt"></div><i></i></div><button class="del" id="stop">עצירה</button></div></div>
 <div class="sheet" id="rsheet" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="top"><span id="rt"></span><button class="x" id="rx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="pad" id="rbody"></div><div class="rfoot" id="rfoot"><button class="save" id="radd"></button></div></div>
@@ -97,6 +122,7 @@ textarea.in{height:200px;padding:14px 16px;resize:none;line-height:1.5}
 <input type="file" id="icam" accept="image/*" capture="environment" hidden><input type="file" id="ifile" accept="image/*" multiple hidden>
 <div class="sheet" id="vsheet" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="top"><span id="vt">מצלמה</span><button class="x" id="vx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="pad"><video id="vid" playsinline muted></video><button class="shot" id="shot" aria-label="צילום"></button></div></div>
 <div class="sheet" id="nsheet" role="dialog" aria-modal="true" aria-labelledby="nt"><div class="top"><span id="nt">תזכורות</span><button class="x" id="nx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="pad"><p class="l" id="nq">מתי להזכיר?</p><div class="chips" id="nch" role="group" aria-labelledby="nq"></div><p class="hint" id="nhint"></p><button class="save ed" id="non">אפשר התראות</button><button class="del" id="noff">כיבוי התזכורות</button></div></div>
+<div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="top"><span id="gt"></span><button class="x" id="gx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="pad"><div id="gcode"><div class="qr" id="gqr" role="img" aria-label="קוד לסריקה בטלפון"></div><ol class="steps"><li>לפתוח את המצלמה בטלפון</li><li>לכוון אל הקוד וללחוץ על הקישור</li><li>לאפשר התראות, והתזכורות יגיעו לטלפון</li></ol></div><div id="gphone"><ol class="steps"><li>לפתוח את LIMDU במחשב</li><li>ללחוץ על "חיבור לטלפון", מתחת ללוח</li><li>לסרוק את הקוד במצלמה של הטלפון</li></ol><button class="save ed" id="gsend">לשלוח לעצמי את הקישור</button></div><div id="gon"><div class="gok"><i><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b id="gok"></b><p id="gst"></p></div><button class="save ed" id="gnon">אפשר התראות</button><button class="save ed" id="gins">התקנת האפליקציה בטלפון</button><button class="del" id="gmorebtn">חיבור מכשיר נוסף</button><button class="del" id="goff">ניתוק</button></div><p class="hint gh">המועדים עוברים נעולים. רק המכשירים שלך יכולים לקרוא אותם.</p></div></div>
 <div class="conf" id="conf" role="alertdialog" aria-modal="true" aria-labelledby="cq" aria-describedby="cd"><div><b id="cq"></b><p id="cd">גם הקורסים יימחקו, והלוח יתחיל מאפס.</p><button class="save" id="cyes">מחיקה</button><button class="del" id="cno">ביטול</button></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">ביטול</button></div>
 </div>
@@ -120,10 +146,16 @@ const row=x=>`<button class="row" data-e="${x.id}">${sq(x)}<span class="p"><b>${
 // the first versions opened with sample dates. whoever still has them loses exactly those, and the sample courses left empty
 const OLD='1תרגיל 5,מבוא לכלכלה|2סיכום פסק דין,דיני חוזים|3תרגיל 4,סטטיסטיקה|4דוח קריאה,פסיכולוגיה חברתית|5תרגיל 6,מבוא לכלכלה|6הצעת מחקר,שיטות מחקר|7עבודה,דיני חוזים|8בוחן,פסיכולוגיה חברתית|9תרגיל 5,סטטיסטיקה|10סקירת ספרות,שיטות מחקר|11תרגיל 7,מבוא לכלכלה|12מבחן בית,דיני חוזים|13מצגת,שיטות מחקר'.split('|');
 function strip(o){const X=o.X.filter(x=>!OLD.includes(x.id+x.t+','+x.c));if(X.length===o.X.length)return o;const C={...o.C};for(const c of new Set(OLD.map(s=>s.slice(s.indexOf(',')+1))))if(!X.some(x=>x.c===c))delete C[c];return{...o,X,C}}
+const DEV=(()=>{try{let d=localStorage.getItem('limdu-dev');if(!d){d=[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('limdu-dev',d)}return d}catch(_){return''}})();
+// ids are unique across devices; the first versions counted from 1, and those ids move to this device's own range
+const nid=()=>uid=Math.max(uid+1,Date.now()*1000+Math.floor(Math.random()*1000)),mid=i=>i<1e12?1e13+parseInt(DEV.slice(0,8)||'0',16)*1000+i:i;
+// every change is stamped, so two paired devices agree which one is the last. T: deleted items. Cm: courses
+let T={},Cm={},CLK=0;const clock=()=>CLK=Math.max(Date.now(),CLK+1),PH=/Android|iPhone|iPad/i.test(navigator.userAgent);
+function stamp(o){const n=clock(),w=new Map(o.X.map(x=>[x.id,JSON.stringify(x)])),ids=new Set(X.map(x=>x.id));for(const x of X)if(w.get(x.id)!==JSON.stringify(x)){x.m=n;delete T[x.id]}for(const i of w.keys())if(!ids.has(i)&&i>1e12)T[i]=n;for(const c of new Set([...Object.keys(C),...Object.keys(o.C)]))if(C[c]!==o.C[c])Cm[c]=n}
 const KEY='limdu1',body=()=>JSON.stringify({X,C});let raw='',was='';
-function load(){try{const r=localStorage.getItem(KEY);if(!r||r===raw)return false;let o=JSON.parse(r);if(!o||!Array.isArray(o.X)||!o.C)return false;const had=JSON.stringify({X:o.X,C:o.C});o=strip(o);X=o.X;C=o.C;uid=Math.max(o.uid||0,...D.map(x=>x.id),...X.map(x=>x.id));raw=r;order(X);was=body();if(X.length!==JSON.parse(had).X.length)was=had;return true}catch(_){return false}}
+function load(){try{const r=localStorage.getItem(KEY);if(!r||r===raw)return false;let o=JSON.parse(r);if(!o||!Array.isArray(o.X)||!o.C)return false;const had=JSON.stringify({X:o.X,C:o.C});o=strip(o);X=o.X.map(x=>({...x,id:mid(x.id)}));C=o.C;T=o.T||{};Cm=o.Cm||{};CLK=Math.max(CLK,...X.map(x=>x.m||0),...Object.values(T),...Object.values(Cm));raw=r;order(X);was=body();if(X.length!==JSON.parse(had).X.length||o.X.some(x=>x.id<1e12))was=had;return true}catch(_){return false}}
 function sync(){if(!load())return;if(cur&&cur.id&&!cur.draft)cur=X.find(x=>x.id===cur.id)||{d:cur.d};$('#toast').classList.remove('on');snap=null;render();if(D.length)review(1)}
-const keep=()=>{const b=body();if(b===was)return;try{const r=JSON.stringify({X,C,uid});localStorage.setItem(KEY,r);raw=r;was=b;if(typeof N!=='undefined')nsync()}catch(_){}};load();if(!was)was=body();
+const keep=()=>{let b=body();if(b===was)return;try{if(was)stamp(JSON.parse(was));b=body();const r=JSON.stringify({X,C,uid,T,Cm});localStorage.setItem(KEY,r);raw=r;was=b;if(typeof N!=='undefined'&&N){nsync();gsoon()}}catch(_){}};load();if(!was)was=body();
 let sel='',pop=[],M={y:P(TODAY).y,m:P(TODAY).m};$('#now').textContent=day(TODAY);
 function order(a){a.sort((x,y)=>(x.d||'9')<(y.d||'9')?-1:(x.d||'9')>(y.d||'9')?1:(x.h||'99')<(y.h||'99')?-1:(x.h||'99')>(y.h||'99')?1:x.id-y.id)}
 function render(){order(X);keep();
@@ -136,8 +168,8 @@ function render(){order(X);keep();
 function grid(){const n=new Date(M.y,M.m+1,0).getDate();let g='<div></div>'.repeat(new Date(M.y,M.m,1).getDay()),k=0;
  for(let i=1;i<=n;i++){const d=`${M.y}-${String(M.m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`,c=X.filter(x=>x.d===d),cs=[...new Set(c.map(x=>col(x.c)))].reverse(),pi=pop.indexOf(d);
   const bg=cs.length>1?`background:linear-gradient(90deg,${cs.map((q,j)=>`${q} ${100*j/cs.length}% ${100*(j+1)/cs.length}%`)})`:cs[0]?`background:${cs[0]}`:'';
-  g+=`<button class="day${c.length?' c':''}${d===TODAY?' today':''}${d===sel?' sel':''}${pi>=0?' pop':''}" id="day-${d}" data-d="${d}" style="${bg};--n:${c.length?k++:0};--p:${Math.max(pi,0)}" aria-label="${day(d)}: ${c.length?c.map(x=>esc(x.t+', '+x.c)).join('; '):'פנוי'}">${i}${c.length&&c.every(x=>x.done)?'<s>'+ok(14)+'</s>':''}</button>`}
- $('#grid').innerHTML=g;pop=[];$('#mon').textContent=HM[M.m];$('#yr').textContent=M.y;list()}
+  g+=`<button class="day${c.length?' c':''}${d===TODAY?' today':''}${d===sel?' sel':''}${pi>=0?' pop':''}" id="day-${d}" data-d="${d}" style="${bg};--n:${c.length?k++:0};--p:${Math.max(pi,0)}" aria-label="${day(d)}: ${c.length?c.map(x=>esc(x.t+', '+x.c)).join('; '):'פנוי'}">${i}${c.slice(0,c.length>2?1:2).map(x=>`<em class="${x.done?'k':''}" style="background:${col(x.c)}">${esc(x.t)}</em>`).join('')}${c.length>2?`<em class="more">ועוד ${c.length-1}</em>`:''}${c.length&&c.every(x=>x.done)?'<s>'+ok(14)+'</s>':''}</button>`}
+ $('#grid').innerHTML=g;$('#grid').style.setProperty('--rw',Math.ceil((new Date(M.y,M.m,1).getDay()+n)/7));pop=[];$('#mon').textContent=HM[M.m];$('#yr').textContent=M.y;list()}
 function list(){const pre=`${M.y}-${String(M.m+1).padStart(2,'0')}`,l=sel?X.filter(x=>x.d===sel):X.filter(x=>x.d>=TODAY&&x.d.startsWith(pre)&&!x.done).slice(0,2);
  $('#list').innerHTML=l.length||!sel?l.map(row).join(''):sel<TODAY?`<div class="row none"><b class="d off">${P(sel).d}<small>${HM[P(sel).m]}</small></b><span class="p">לא היה כלום ביום הזה</span></div>`:
  `<button class="row" id="addday"><b class="d add"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></b><span class="p"><b>יום פנוי</b>הוספה ל-${dm(sel)}</span></button>`}
@@ -157,10 +189,10 @@ $('#tf').onsubmit=e=>{e.preventDefault();const t=$('#ta').value.trim();if(t)scan
 const img=fs=>{const a=[...fs||[]],g=a.filter(f=>/^image\//.test(f.type)).slice(0,5);if(g.length)scan('',g);else if(a.length)say('כרגע אפשר להעלות רק תמונה')};
 ['#icam','#ifile'].forEach(i=>$(i).onchange=e=>img(e.target.files));
 document.addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])];if(f.some(x=>/^image\//.test(x.type))&&!$('#ssheet').classList.contains('on')){e.preventDefault();img(f)}});
-app.addEventListener('dragover',e=>e.preventDefault());app.addEventListener('drop',e=>{e.preventDefault();img(e.dataTransfer.files)});
+document.addEventListener('dragover',e=>{e.preventDefault();app.classList.add('drag')});document.addEventListener('dragleave',e=>{if(!e.relatedTarget)app.classList.remove('drag')});document.addEventListener('drop',e=>{e.preventDefault();app.classList.remove('drag');if(e.dataTransfer.files.length)img(e.dataTransfer.files)});
 // camera: a viewfinder inside the app; if it cannot open, a phone falls back to its own camera app
 let ST=null;const stopCam=()=>{ST&&ST.getTracks().forEach(t=>t.stop());ST=null;$('#vid').srcObject=null};
-async function cam(){const phone=/Android|iPhone|iPad/i.test(navigator.userAgent);
+async function cam(){const phone=PH;
  const native=()=>{$('#icam').value='';$('#icam').click()};if(!navigator.mediaDevices){native();return}
  try{ST=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1920}}});$('#vid').srcObject=ST;await $('#vid').play();on('#vsheet')}
  catch(e){stopCam();if(phone&&!(e&&e.name==='NotAllowedError')){native();return}say(e&&e.name==='NotAllowedError'?'המצלמה חסומה. אפשר לאשר אותה בהגדרות האתר':'לא מצאתי מצלמה במכשיר הזה')}}
@@ -187,25 +219,24 @@ const swap=(o,a,b)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k===a?b:k
 $('#f').onsubmit=e=>{e.preventDefault();const c=$('#fc').value.trim(),t=$('#ft').value.trim(),h=$('#fh').value,old=cur.c,od=cur.d;if(!c||!t)return;
  if(!(c in all())){if(cur.id&&old&&$('#ren').checked){C=swap(C,old,c);DC=swap(DC,old,c);[...X,...D].forEach(x=>{if(x.c===old)x.c=c})}else (cur.draft?DC:C)[c]=pc||free()}
  if(pc)(c in C?C:DC)[c]=pc;
- if(cur.id){Object.assign(cur,{c,t,h,d:$('#fd').value});if(!cur.draft){if(sel&&sel===od)sel=cur.d;if(cur.d&&cur.d!==od){const p=P(cur.d);M={y:p.y,m:p.m}}if(cur.d)pop=[cur.d]}}else{X.push({id:++uid,d:cur.d,t,c,h,done:false});pop=[cur.d]}
+ if(cur.id){Object.assign(cur,{c,t,h,d:$('#fd').value});if(!cur.draft){if(sel&&sel===od)sel=cur.d;if(cur.d&&cur.d!==od){const p=P(cur.d);M={y:p.y,m:p.m}}if(cur.d)pop=[cur.d]}}else{X.push({id:nid(),d:cur.d,t,c,h,done:false});pop=[cur.d]}
  app.classList.remove('go');off('#sheet');render();if(cur.draft)review(1)};
 let snap,tm;const shot=()=>({X:X.map(x=>({...x})),C:{...C}});
 function say(m,u){$('#tmsg').textContent=m;$('#undo').hidden=!u;snap=u;$('#toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#toast').classList.remove('on'),4500)}
 $('#del').onclick=()=>{const s=shot();X=X.filter(x=>x!==cur);app.classList.remove('go');off('#sheet');render();say('המטלה נמחקה',s)};
 $('#undo').onclick=()=>{if(!snap)return;X=snap.X;C=snap.C;$('#toast').classList.remove('on');render()};
 // clear everything: asks once, and the toast can bring it back
-const cc=()=>{$('#conf').classList.remove('on');$('#clear').focus()};
-$('#clear').onclick=()=>{$('#cq').textContent=X.length===1?'למחוק את המועד היחיד בלוח?':`למחוק את כל ${X.length} המועדים?`;$('#conf').classList.add('on');$('#cno').focus()};
+let cf=null;const cc=()=>{$('#conf').classList.remove('on')};function yes(q,d,b,f){$('#cq').textContent=q;$('#cd').textContent=d;$('#cyes').textContent=b;cf=f;$('#conf').classList.add('on');$('#cno').focus()}
+$('#clear').onclick=()=>yes(X.length===1?'למחוק את המועד היחיד בלוח?':`למחוק את כל ${X.length} המועדים?`,paired()&&others().length?'הכול יימחק גם במכשיר המחובר, כולל הקורסים.':'גם הקורסים יימחקו, והלוח יתחיל מאפס.','מחיקה',()=>{const s=shot();X=[];C={};sel='';cur=null;render();say('הכול נמחק',s)});
 $('#cno').onclick=cc;$('#conf').onclick=e=>{if(e.target===$('#conf'))cc()};
-$('#cyes').onclick=()=>{const s=shot();X=[];C={};sel='';cur=null;cc();render();say('הכול נמחק',s)};
+$('#cyes').onclick=()=>{const f=cf;cf=null;cc();if(f)f()};
 $('#back').onclick=()=>{const s=shot();cur.done=false;app.classList.remove('go');off('#sheet');render();say('חזר לרשימה',s)};
 $('#sx').onclick=()=>off('#sheet');$('#tx').onclick=()=>off('#tsheet');
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#nsheet').classList.contains('on'))return off('#nsheet');if($('#conf').classList.contains('on'))return cc();const s=['#sheet','#vsheet','#rsheet','#tsheet'].find(i=>$(i).classList.contains('on'));if(s==='#sheet'||s==='#tsheet')off(s);menu(0)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#conf').classList.contains('on'))return cc();if($('#nsheet').classList.contains('on'))return off('#nsheet');if($('#gsheet').classList.contains('on'))return gclose();const s=['#sheet','#vsheet','#rsheet','#tsheet'].find(i=>$(i).classList.contains('on'));if(s==='#sheet'||s==='#tsheet')off(s);menu(0)}});
 $('.views').onclick=e=>{const b=e.target.closest('[data-done],[data-e],#addday');if(!b)return;if(b.dataset.done){const s=shot(),x=X.find(x=>x.id===+b.dataset.done);x.done=true;render();say('סומן כהוגש',s);return}b.id==='addday'?open(null,sel):open(X.find(x=>x.id===+b.dataset.e))};
 // extraction
 // reading service: first the main server, then the backup. empty = not connected yet
 const API=['https://limdu.pages.dev'];
-const DEV=(()=>{try{let d=localStorage.getItem('limdu-dev');if(!d){d=[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('limdu-dev',d)}return d}catch(_){return''}})();
 async function small(f){const b=await createImageBitmap(f),k=Math.min(1,2000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return{type:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]}}
 async function ask(t,f,signal){let images=[];if(f)try{images=await Promise.all(f.map(small))}catch(_){throw{code:'image_rejected'}}
  const body=JSON.stringify({text:t,images,courses:Object.keys(C),today:TODAY,device:DEV});let err={code:'offline'};
@@ -222,7 +253,7 @@ $('#stop').onclick=$('#ssx').onclick=()=>{const c=CTL;CTL=null;if(c)c.abort();of
 const cl=s=>s==null||s==='null'?'':String(s).replace(/\s+/g,' ').trim().slice(0,120),key=s=>s.replace(/[\s'"׳״-]/g,'');
 function parse(r){const it=(Array.isArray(r&&r.items)?r.items:[]).slice(0,40);
  D=it.map(i=>{i=i||{};let c=cl(i.course);const m=Object.keys(C).find(k=>key(k)===key(c));if(m)c=m;const d=String(i.date||''),h=String(i.time||''),mo=cl(i.moed),t=cl(i.title)||'מטלה',good=/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(new Date(d))&&new Date(d).toISOString().startsWith(d);
-  return{id:++uid,draft:true,c,t:(mo==='א'||mo==='ב')&&!t.includes('מועד')?`${t}, מועד ${mo}'`:t,d:good?d:'',h:/^\d\d?:\d\d$/.test(h)?h.padStart(5,'0'):'',raw:cl(i.raw),done:false,on:mo!=='ב'}});
+  return{id:nid(),draft:true,c,t:(mo==='א'||mo==='ב')&&!t.includes('מועד')?`${t}, מועד ${mo}'`:t,d:good?d:'',h:/^\d\d?:\d\d$/.test(h)?h.padStart(5,'0'):'',raw:cl(i.raw),done:false,on:mo!=='ב'}});
  D.forEach(x=>{if(x.c&&!(x.c in all()))DC[x.c]=free()});
  // courses that are not the student's start unticked, unless nothing here is theirs yet
  if(D.some(x=>x.c in C))D.forEach(x=>{if(x.c&&!(x.c in C))x.on=false});
@@ -241,15 +272,15 @@ $('#rbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=
  else if(q.r==='again')scan(...last);else if(q.r==='close')closeR()};
 function closeR(){D=[];DC={};off('#rsheet')}
 $('#rx').onclick=closeR;
-$('#radd').onclick=()=>{const s=shot(),a=D.filter(x=>x.on);a.forEach(x=>{if(!(x.c in C))C[x.c]=DC[x.c];X.push({id:X.some(y=>y.id===x.id)?++uid:x.id,d:x.d,t:x.t,c:x.c,h:x.h,done:false})});
+$('#radd').onclick=()=>{const s=shot(),a=D.filter(x=>x.on);a.forEach(x=>{if(!(x.c in C))C[x.c]=DC[x.c];X.push({id:X.some(y=>y.id===x.id)?nid():x.id,d:x.d,t:x.t,c:x.c,h:x.h,done:false})});
  const ds=[...new Set(a.map(x=>x.d).filter(Boolean))].sort(),w=a.filter(x=>!x.d).length;D=[];DC={};$('#ta').value='';$('#ta').oninput();
  if(ds[0]){const p=P(ds[0]);M={y:p.y,m:p.m};sel='';if(app.dataset.v!=='cal')go('cal');app.classList.remove('go')}else if(app.dataset.v!=='home')go('home');pop=ds;render();off('#tsheet');off('#rsheet');
  say(w?(ds.length?`${a.length-w} נכנסו ללוח, ${w} בלי תאריך`:'נכנס למחכה לתאריך'):a.length===1?'נכנס ללוח':`${a.length} נכנסו ללוח`,s)};
 // reminders: the phone keeps what to say (cache limdu-data, read by sw.js), the server gets only when to wake it
-var N={on:false,days:[7],hide:false,sig:'',had:[],plan:[]};try{Object.assign(N,JSON.parse(localStorage.getItem('limdu-n'))||{})}catch(_){}
+var N={on:false,days:[7],hide:false,sig:'',had:[],plan:[]};try{Object.assign(N,JSON.parse(localStorage.getItem('limdu-n'))||{});N.had=N.had.map(mid);N.plan.forEach(p=>p.id=mid(p.id))}catch(_){}
 var nsave=()=>{try{localStorage.setItem('limdu-n',JSON.stringify(N))}catch(_){}},NCAN='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,nt=0,busy=false;
 const ND=[[7,'שבוע לפני'],[3,'3 ימים לפני'],[1,'יום לפני']],nname=()=>ND.filter(d=>N.days.includes(d[0])).map(d=>d[1]).join(', '),granted=()=>NCAN&&Notification.permission==='granted';
-function bell(){const live=N.on&&granted();$('#bell').hidden=!NCAN||live||N.hide||Notification.permission==='denied'||!X.some(x=>x.d>TODAY&&!x.done);$('#nset').hidden=!NCAN||!X.length;$('#nset').textContent=live?'תזכורות: '+nname():'תזכורות: כבויות'}
+function bell(){const live=N.on&&granted();const up=X.some(x=>x.d>TODAY&&!x.done);$('#bell').hidden=N.hide||!up||(PH?!NCAN||live||Notification.permission==='denied':!GOK||paired()&&others().length>0);$('#btx').textContent=PH?`תזכורת ${nname()||'שבוע לפני'} כל מועד?`:'לקבל תזכורות בטלפון?';$('#nyes').textContent=PH?'אפשר':'חיבור';$('#nyes').setAttribute('aria-label',PH?'אפשר התראות':'חיבור לטלפון');const there=!PH&&paired()&&phoneOn();$('#nset').hidden=!(NCAN||there)||!X.length;$('#nset').textContent=there?`תזכורות בטלפון: ${nname()}`:live?'תזכורות: '+nname():'תזכורות: כבויות'}
 // 10:00 local time. a date that came in too late for the chosen days gets one reminder the day before. moed b gets none
 function nplan(){const now=Date.now(),at=(d,n)=>{const p=P(d);return+new Date(p.y,p.m,p.d-n,10)},r=[],ids=new Set(X.map(x=>x.id)),had=new Set(N.had.filter(i=>ids.has(i)));
  for(const x of X){if(!x.d||x.done||/מועד ב(?![א-ת])/.test(x.t))continue;let a=N.days.map(n=>at(x.d,n)).filter(t=>t>now);if(a.length)had.add(x.id);else if(!had.has(x.id))a=[at(x.d,1)].filter(t=>t>now);a.forEach(t=>r.push({k:x.id+'@'+t,id:x.id,at:t,t:x.t,c:x.c,d:x.d,h:x.h}))}
@@ -258,17 +289,98 @@ function nplan(){const now=Date.now(),at=(d,n)=>{const p=P(d);return+new Date(p.
 const ncache=async(k,v)=>{const c=await caches.open('limdu-data');await c.put(new URL(k,location.href.split(/[?#]/)[0]).href,new Response(JSON.stringify(v)))};
 const npost=(path,b)=>fetch(API[0]+path,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(20000)}:{signal:AbortSignal.timeout(20000)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw j;return j});
 async function nsub(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();if(!s){const k=(await npost('/vapid')).key,b=atob(k.replace(/-/g,'+').replace(/_/g,'/'));s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(b,c=>c.charCodeAt(0))})}return s}
-async function npush(hello){if(!N.on||!granted())return;const p=nplan();nsave();await ncache('plan',p);const s=await nsub(),times=[...new Set(p.map(x=>x.at))].filter(t=>t>Date.now()).sort((a,b)=>a-b),sig=s.endpoint+times;if(sig===N.sig&&!hello)return;await npost('/remind',{endpoint:s.endpoint,times,hello:!!hello});N.sig=sig;nsave()}
+async function npush(hello){if(!N.on||!granted())return;const p=nplan();nsave();await ncache('plan',p);const s=await nsub();if(paired()){const id=await gid(G.k),sig='g'+id+s.endpoint;if(sig===N.sig&&!hello)return;await gsync().catch(()=>{});await npost('/sync',{op:'sub',id,endpoint:s.endpoint,hello:!!hello});N.sig=sig;nsave();npost('/remind',{endpoint:s.endpoint,off:true}).catch(()=>{});gsoon();return}const times=[...new Set(p.map(x=>x.at))].filter(t=>t>Date.now()).sort((a,b)=>a-b),sig=s.endpoint+times;if(sig===N.sig&&!hello)return;await npost('/remind',{endpoint:s.endpoint,times,hello:!!hello});N.sig=sig;nsave()}
 // a failed update is tried again on the next change or the next opening
 function nsync(){clearTimeout(nt);nt=setTimeout(()=>npush().catch(()=>{}),1500)}
 async function non(){if(busy)return;busy=true;$('#nyes').disabled=$('#non').disabled=true;try{if(await Notification.requestPermission()!=='granted'){say(Notification.permission==='denied'?'ההתראות חסומות בהגדרות הטלפון':'לא אושרו התראות');return}
- N.on=true;await ncache('hello',true);await npush(true);N.hide=true;nsave();say('התזכורות פועלות')}catch(_){N.on=false;N.sig='';nsave();say('לא הצלחתי להפעיל. נסה שוב.')}finally{busy=false;$('#nyes').disabled=$('#non').disabled=false;bell();nui()}}
-async function noff(){N.on=false;N.sig='';N.plan=[];nsave();bell();nui();say('התזכורות כבויות');try{await ncache('plan',[]);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await npost('/remind',{endpoint:s.endpoint,off:true}).catch(()=>{});await s.unsubscribe()}}catch(_){}}
-function nui(){const live=N.on&&granted();$('#nch').innerHTML=ND.map(d=>`<button class="chip" aria-pressed="${N.days.includes(d[0])}" data-n="${d[0]}">${d[1]}</button>`).join('');$('#non').hidden=live;$('#noff').hidden=!live;$('#nhint').textContent=NCAN&&Notification.permission==='denied'?'ההתראות חסומות. אפשר לפתוח אותן בהגדרות הטלפון, תחת LIMDU.':'ב-10:00 בבוקר. אפשר לבחור יותר מאחת.'}
-$('#nyes').onclick=$('#non').onclick=non;$('#noff').onclick=noff;$('#nno').onclick=()=>{N.hide=true;nsave();bell()};
+ N.on=true;await ncache('hello',true);await npush(true);N.hide=true;nsave();gsoon();say('התזכורות פועלות')}catch(_){N.on=false;N.sig='';nsave();say('לא הצלחתי להפעיל. נסה שוב.')}finally{busy=false;$('#nyes').disabled=$('#non').disabled=false;bell();nui();gui()}}
+async function noff(){N.on=false;N.sig='';N.plan=[];nsave();bell();nui();gsoon();say('התזכורות כבויות');try{await ncache('plan',[]);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){if(paired())await npost('/sync',{op:'unsub',id:await gid(G.k),endpoint:s.endpoint}).catch(()=>{});await npost('/remind',{endpoint:s.endpoint,off:true}).catch(()=>{});await s.unsubscribe()}}catch(_){}}
+function nui(){const live=N.on&&granted();$('#nch').innerHTML=ND.map(d=>`<button class="chip" aria-pressed="${N.days.includes(d[0])}" data-n="${d[0]}">${d[1]}</button>`).join('');$('#non').hidden=live||!NCAN;$('#non').textContent=PH?'אפשר התראות':'אפשר התראות גם במחשב הזה';$('#noff').textContent=PH?'כיבוי התזכורות':'כיבוי התזכורות במחשב הזה';$('#noff').hidden=!live;$('#nhint').textContent=NCAN&&Notification.permission==='denied'?'ההתראות חסומות. אפשר לפתוח אותן בהגדרות הטלפון, תחת LIMDU.':(!PH&&paired()&&phoneOn()?'בטלפון, ב-10:00 בבוקר. ':'ב-10:00 בבוקר. ')+'אפשר לבחור יותר מאחת.'}
+$('#nyes').onclick=()=>PH?non():gopen();$('#non').onclick=non;$('#noff').onclick=noff;$('#nno').onclick=()=>{N.hide=true;nsave();bell()};
 $('#nset').onclick=()=>{nui();on('#nsheet')};$('#nx').onclick=()=>off('#nsheet');
-$('#nch').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,has=N.days.includes(n);if(has&&N.days.length===1)return;N.days=has?N.days.filter(d=>d!==n):[...N.days,n];N.had=[];nsave();nui();bell();nsync()};
-render();nsync();
+$('#nch').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,has=N.days.includes(n);if(has&&N.days.length===1)return;N.days=has?N.days.filter(d=>d!==n):[...N.days,n];N.had=[];N.dm=clock();nsave();nui();bell();nsync();gsoon()};
+// paired devices: the key lives only in the code on the screen and on the student's own devices. the server keeps a locked box
+const GOK=!!(window.crypto&&crypto.subtle),u8=s=>new TextEncoder().encode(s),sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',u8(s)));
+const b64=a=>{let s='';for(const x of a)s+=String.fromCharCode(x);return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const gid=async k=>[...(await sha('id'+k)).slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(''),gkey=async(k,u)=>crypto.subtle.importKey('raw',await sha('enc'+k),'AES-GCM',false,[u]);
+const lock=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await gkey(k,'encrypt'),u8(JSON.stringify(o)))),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return b64(r)};
+const unlock=async(k,s)=>{const a=un64(s);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},await gkey(k,'decrypt'),a.slice(12))))};
+// G: k the key, pend = the code is on the screen and nobody scanned it yet, V = the devices
+var G={};const gread=()=>{try{G=JSON.parse(localStorage.getItem('limdu-g'))||{}}catch(_){G={}}},gsave=()=>{try{G.k?localStorage.setItem('limdu-g',JSON.stringify(G)):localStorage.removeItem('limdu-g')}catch(_){}};gread();
+const paired=()=>!!G.k&&!G.pend,others=()=>Object.entries(G.V||{}).filter(([d])=>d!==DEV).map(([,v])=>v),phoneOn=()=>others().some(v=>v.p&&v.n);
+const me=()=>({X,C,T,Cm,days:N.days,dm:N.dm||0,V:G.V||{}}),big=(a,b)=>a>b?a:b;
+const ir=x=>JSON.stringify([x.id,x.d,x.t,x.c,x.h,!!x.done,x.m||0]);
+const canon=s=>JSON.stringify([s.X.map(ir).sort(),Object.keys({...s.C,...s.Cm}).sort().map(c=>[c,s.C[c]||'',s.Cm[c]||0]),Object.keys(s.T).sort().map(i=>[i,s.T[i]]),s.days,s.dm,Object.keys(s.V).sort().map(d=>[d,!!s.V[d].p,!!s.V[d].n,s.V[d].m])]);
+// per item, per course: the last change wins, on both devices alike. a deletion wins over an older change
+function merge(a,b){const T={},X={},C={},Cm={},V={...a.V},old=Date.now()-200*864e5;
+ for(const s of [a,b])for(const i in s.T)T[i]=big(T[i]||0,s.T[i]);
+ for(const x of [...a.X,...b.X]){const y=X[x.id];if(!y||(x.m||0)>(y.m||0)||(x.m||0)===(y.m||0)&&ir(x)>ir(y))X[x.id]=x}
+ for(const i in T){if(X[i]&&(X[i].m||0)>T[i])delete T[i];else{delete X[i];if(T[i]<old)delete T[i]}}
+ for(const c of new Set([...Object.keys(a.C),...Object.keys(b.C),...Object.keys(a.Cm),...Object.keys(b.Cm)])){const p=a.Cm[c]||0,q=b.Cm[c]||0,v=p>q?a.C[c]:q>p?b.C[c]:big(a.C[c]||'',b.C[c]||'');if(p||q)Cm[c]=big(p,q);if(v)C[c]=v}
+ const xs=Object.values(X),fr=()=>POOL.find(p=>!Object.values(C).includes(p))||'#dce4d5';
+ for(const c of [...new Set(xs.map(x=>x.c))].sort())if(c&&!C[c])C[c]=a.C[c]||b.C[c]||fr();
+ // two devices may have given one colour to two courses
+ const seen=new Set();for(const c of Object.keys(C).sort((x,y)=>(Cm[x]||0)-(Cm[y]||0)||(x<y?-1:1))){if(seen.has(C[c]))C[c]=fr();seen.add(C[c])}
+ for(const d in b.V)if(!V[d]||b.V[d].m>V[d].m)V[d]=b.V[d];
+ const k=(b.dm||0)>(a.dm||0)||(b.dm||0)===(a.dm||0)&&String(b.days)>String(a.days)?b:a;
+ return{X:xs.map(x=>({...x})),C,T,Cm,days:[...k.days],dm:k.dm||0,V}}
+function gapply(m){const days=String(m.days)!==String(N.days);G.V=m.V;gsave();if(days){N.days=m.days;N.had=[]}N.dm=m.dm;nsave();
+ try{localStorage.setItem(KEY,JSON.stringify({X:m.X,C:m.C,uid,T:m.T,Cm:m.Cm}))}catch(_){return}
+ sync();bell();nsync()}
+let gb=0,gmore=0,gt=0,gat=0;
+async function gsync(){if(!G.k)return;if(gb){gmore=1;return}gb=1;gat=Date.now();
+ try{await gstep()}finally{gb=0;gui();if(gmore){gmore=0;gsoon()}}}
+async function gstep(){const k=G.k,id=await gid(k);let r=await npost('/sync',{op:'get',id});
+ for(let n=0;n<5;n++){if(G.k!==k)return;if(r.gone)return gone();if(!r.blob&&G.pend)return;
+  const st=r.blob?await unlock(k,r.blob):null;if(G.k!==k)return;
+  if(st&&st.move){G={k:st.move,V:G.V};gsave();N.sig='';gmore=1;return}
+  const first=G.pend;if(first){delete G.pend;gsave()}
+  const V={...(G.V||{})},p=PH?1:0,nn=N.on&&granted()?1:0,v=V[DEV];if(!v||v.p!==p||v.n!==nn)V[DEV]={p,n:nn,m:clock()};
+  const mine={...me(),V},m=st?merge(mine,st):mine;keep();
+  if(canon(m)!==canon(me()))gapply(m);
+  if(first)say('הטלפון מחובר');await ncache('group',k);
+  if(st&&canon(m)===canon(st))return;
+  const plan=nplan();nsave();const times=[...new Set(plan.map(x=>x.at))].filter(t=>t>Date.now()).sort((a,b)=>a-b);
+  r=await npost('/sync',{op:'put',id,v:r.v,blob:await lock(k,{...m,plan}),times});if(r.gone)return gone();if(!r.conflict)return}
+ gmore=1}
+const gsoon=()=>{if(!G.k)return;clearTimeout(gt);gt=setTimeout(()=>gsync().catch(()=>{}),1200)},gsee=()=>{if(G.k&&!document.hidden&&Date.now()-gat>4000)gsync().catch(()=>{})};
+function gone(){if(!G.k)return;const was=paired();G={};gsave();N.sig='';nsave();ncache('group',null).catch(()=>{});if(was)say('החיבור נותק');gui();bell();nsync()}
+async function gjoin(k){const before={...G};if(busy)return;busy=true;
+ try{for(let n=0;n<3;n++){const r=await npost('/sync',{op:'get',id:await gid(k)});if(r.gone)throw{code:'gone'};const st=r.blob?await unlock(k,r.blob):null;if(st&&st.move)k=st.move;else break}
+  if(paired()&&G.k===k)return say('הטלפון כבר מחובר');
+  G={k,V:{}};gsave();N.sig='';N.hide=false;nsave();for(let i=0;gb&&i<100;i++)await new Promise(r=>setTimeout(r,100));
+  await gsync();if(!paired()||G.k!==k)throw{};
+  // the other devices of this phone follow it
+  if(before.k&&!before.pend&&before.k!==k)try{const id=await gid(before.k),r=await npost('/sync',{op:'get',id});if(!r.gone)await npost('/sync',{op:'put',id,v:r.v,blob:await lock(before.k,{move:k}),times:[]})}catch(_){}
+  bell();gopen()}
+ catch(e){if(!paired()||G.k===k){G=before;gsave()}say(e&&e.code==='gone'?'הקוד הזה כבר לא פעיל':'החיבור לא הצליח. לסרוק שוב?')}finally{busy=false;nsync()}}
+async function gdrop(){const k=G.k;try{const r=await npost('/sync',{op:'drop',id:await gid(k)});if(r.gone)gone()}catch(_){say('אין חיבור כרגע. נסה שוב.')}}
+// the code on the screen
+const glink=()=>location.href.split(/[?#]/)[0]+'#p='+G.k;let gshow=0,gp=0,gq='',BIP=null;
+const qrlib=()=>window.qrcode?Promise.resolve():new Promise((a,b)=>{const s=document.createElement('script');s.src='qr.js';s.onload=a;s.onerror=b;document.head.append(s)});
+async function gdraw(){if(!G.k){G={k:b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),pend:1,V:{}};gsave()}
+ const l=glink();if(gq===l&&$('#gqr svg'))return;try{await qrlib()}catch(_){$('#gqr').textContent='אין חיבור כרגע. נסה שוב כשיש אינטרנט.';return}
+ const q=qrcode(0,'M');q.addData(l);q.make();$('#gqr').innerHTML=q.createSvgTag({scalable:true,margin:0});gq=l}
+function gui(){const p=paired(),o=others(),ph=o.some(v=>v.p),pc=o.some(v=>!v.p);
+ $('#glink').hidden=!GOK;$('#glink').textContent=!p||!o.length?(PH?'חיבור למחשב':'חיבור לטלפון'):PH?(pc?'מחובר למחשב':'מחובר'):ph?'מחובר לטלפון':'מחובר';
+ if(!$('#gsheet').classList.contains('on')&&!gshow)return;const live=N.on&&granted(),code=!PH&&(!p||!o.length||gshow===2);
+ $('#gt').textContent=PH?'חיבור למחשב':'חיבור לטלפון';$('#gcode').hidden=!code;$('#gphone').hidden=!(PH&&!p);$('#gon').hidden=!p||code;
+ $('#gsend').hidden=!(PH&&!p&&navigator.share);$('#gok').textContent=PH?'הטלפון מחובר':'המחשב והטלפון מחוברים';
+ $('#gst').textContent=PH?(live?'כל מה שנכנס במחשב מופיע כאן, והתזכורות מגיעות לטלפון.':Notification_denied()?'ההתראות חסומות. אפשר לפתוח אותן בהגדרות הטלפון, תחת LIMDU.':'נשאר לאפשר התראות, והתזכורות יגיעו לכאן.'):phoneOn()?'כל מועד שנכנס כאן מופיע גם בטלפון, והתזכורות מגיעות לשם.':'כל מועד שנכנס כאן מופיע גם בטלפון. לתזכורות, נשאר לאפשר התראות בטלפון.';
+ $('#gnon').hidden=!(PH&&NCAN&&p&&!live&&!Notification_denied());$('#gins').hidden=!(PH&&BIP);$('#gmorebtn').hidden=PH}
+const Notification_denied=()=>NCAN&&Notification.permission==='denied';
+function gopen(){gshow=1;on('#gsheet');gui();if(!PH&&(!paired()||!others().length))gdraw().then(gpoll);else if(paired())gpoll()}
+// while the code is on the screen, look for the phone every few seconds
+function gpoll(){clearTimeout(gp);if(!$('#gsheet').classList.contains('on'))return;gp=setTimeout(async()=>{try{if(!document.hidden)await gsync()}catch(_){}gpoll()},3000)}
+const gclose=()=>{gshow=0;clearTimeout(gp);off('#gsheet')};
+$('#glink').onclick=gopen;$('#gx').onclick=gclose;$('#gnon').onclick=()=>non();$('#gmorebtn').onclick=()=>{gshow=2;gdraw().then(()=>{gui();gpoll()})};
+$('#gsend').onclick=()=>navigator.share({url:location.href.split(/[?#]/)[0]}).catch(()=>{});
+$('#gins').onclick=async()=>{const b=BIP;BIP=null;try{await b.prompt()}catch(_){}gui()};addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;gui()});
+$('#goff').onclick=()=>yes('לנתק את המכשירים?','המועדים יישארו בכל מכשיר, ויימחקו מהשרת.','ניתוק',()=>{gclose();gdrop()});
+function scanned(){const m=/^#p=([A-Za-z0-9_-]{43})$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);if(!GOK)return;
+ yes(PH?'לחבר את הטלפון למחשב?':'לחבר את המכשיר הזה?','המועדים יופיעו בשניהם.','חיבור',()=>gjoin(m[1]));document.activeElement.blur()}
+addEventListener('hashchange',scanned);addEventListener('online',gsee);addEventListener('focus',gsee);setInterval(()=>{if(paired())gsee()},60000);
+render();nsync();gui();scanned();if(G.k)gsync().catch(()=>{});
 // install and share: the service worker parks what WhatsApp shared, we pick it up here
 (async()=>{if(!('serviceWorker' in navigator))return;
  try{await navigator.serviceWorker.register('sw.js')}catch(_){return}
@@ -276,7 +388,7 @@ render();nsync();
  try{const c=await caches.open('limdu-inbox'),fs=[];let t='';
   for(const r of await c.keys()){const x=await c.match(r);if(r.url.endsWith('/inbox-text'))t=await x.text();else{const b=await x.blob();fs.push(new File([b],'shared',{type:b.type}))}await c.delete(r)}
   if(fs.length)img(fs);else if(t.trim())scan(t.trim(),null);else say('השיתוף הגיע ריק')}catch(_){say('השיתוף לא עבר. נסה שוב')}})();
-addEventListener('storage',e=>{if(e.key===KEY)sync();if(e.key==='limdu-n')try{Object.assign(N,JSON.parse(e.newValue)||{});bell()}catch(_){}});addEventListener('focus',sync);addEventListener('pageshow',sync);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();if(document.hidden&&ST){stopCam();off('#vsheet')}if(!document.hidden&&plus(0)!==TODAY&&!document.querySelector('.sheet.on'))location.reload()});
+addEventListener('storage',e=>{if(e.key===KEY)sync();if(e.key==='limdu-n')try{Object.assign(N,JSON.parse(e.newValue)||{});bell()}catch(_){}if(e.key==='limdu-g'){gread();gui();bell()}});addEventListener('focus',sync);addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();gsee()}if(document.hidden&&ST){stopCam();off('#vsheet')}if(!document.hidden&&plus(0)!==TODAY&&!document.querySelector('.sheet.on'))location.reload()});
 </script>
 </body></html>
